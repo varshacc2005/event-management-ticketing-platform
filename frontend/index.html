@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventFlow - Event Management & Ticketing Platform</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Google Fonts Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-indigo-600 selection:text-white">
+
+  <!-- Toast Notification Drawer -->
+  <div id="toastContainer" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 pointer-events-none max-w-md"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/80 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('events')">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-violet-500 flex items-center justify-center shadow-lg shadow-indigo-600/30">
+          <i class="fa-solid fa-ticket-simple text-white text-lg"></i>
+        </div>
+        <div>
+          <span class="text-xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-indigo-100 to-indigo-300">
+            EventFlow
+          </span>
+          <span class="hidden sm:inline-block ml-2 px-2 py-0.5 text-[10px] font-bold rounded-md bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 uppercase tracking-widest">
+            v2.0
+          </span>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="hidden md:flex items-center gap-1.5 bg-slate-900/80 p-1.5 rounded-2xl border border-slate-800">
+        <button data-tab-target="events" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition-all flex items-center gap-2">
+          <i class="fa-solid fa-compass"></i>
+          <span>Explore Events</span>
+        </button>
+
+        <button data-tab-target="my-tickets" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800 transition-all flex items-center gap-2">
+          <i class="fa-solid fa-ticket"></i>
+          <span>My Tickets & Waitlist</span>
+        </button>
+
+        <button data-tab-target="organizer" data-role-tab="ORGANISER" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800 transition-all flex items-center gap-2">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Organizer Studio</span>
+        </button>
+
+        <button data-tab-target="scanner" data-role-tab="VOLUNTEER" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800 transition-all flex items-center gap-2">
+          <i class="fa-solid fa-qrcode"></i>
+          <span>Gate Scanner</span>
+        </button>
+
+        <button data-tab-target="admin" data-role-tab="ADMIN" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800 transition-all flex items-center gap-2">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>Admin Platform</span>
+        </button>
+      </nav>
+
+      <!-- Right Role Switcher & Profile Dropdown -->
+      <div class="flex items-center gap-3">
+        <!-- Interactive Role Switcher Selector -->
+        <div class="flex items-center gap-2 bg-slate-900/90 border border-slate-800 rounded-xl px-2.5 py-1.5">
+          <span class="text-[11px] font-bold text-slate-400 uppercase hidden lg:inline">Role:</span>
+          <select id="roleSwitcherSelect" class="bg-transparent text-xs font-semibold text-indigo-300 focus:outline-none cursor-pointer">
+            <option value="ATTENDEE" class="bg-slate-900 text-white">Attendee (Rahul/Aarav)</option>
+            <option value="ORGANISER" class="bg-slate-900 text-white">Organiser (Elena - Tech Summit)</option>
+            <option value="VOLUNTEER" class="bg-slate-900 text-white">Volunteer (Pooja - Gate A)</option>
+            <option value="ADMIN" class="bg-slate-900 text-white">Admin (Alexander Wright)</option>
+          </select>
+        </div>
+
+        <!-- Reset Button -->
+        <button onclick="resetPlatformData()" class="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white border border-slate-800 text-xs transition-colors" title="Reset Demo Data">
+          <i class="fa-solid fa-rotate-right"></i>
+        </button>
+
+        <!-- Current User Avatar & Role Badge -->
+        <div class="flex items-center gap-2.5 pl-2 border-l border-slate-800">
+          <img id="currentUserAvatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80" alt="Avatar" class="w-8 h-8 rounded-full object-cover border border-indigo-500/40" />
+          <div class="hidden sm:block text-left leading-none">
+            <div id="currentUserName" class="text-xs font-bold text-white truncate max-w-[100px]">Aarav Sharma</div>
+            <span id="roleBadge" class="mt-0.5 inline-block text-[10px] font-semibold text-emerald-400">ATTENDEE</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Bar -->
+    <div class="md:hidden flex items-center justify-around bg-slate-950/90 border-t border-slate-800/80 px-2 py-2">
+      <button data-tab-target="events" class="text-xs font-semibold text-indigo-400 flex flex-col items-center">
+        <i class="fa-solid fa-compass text-base"></i>
+        <span class="text-[10px] mt-0.5">Explore</span>
+      </button>
+      <button data-tab-target="my-tickets" class="text-xs font-semibold text-slate-400 flex flex-col items-center">
+        <i class="fa-solid fa-ticket text-base"></i>
+        <span class="text-[10px] mt-0.5">Tickets</span>
+      </button>
+      <button data-tab-target="organizer" class="text-xs font-semibold text-slate-400 flex flex-col items-center">
+        <i class="fa-solid fa-chart-line text-base"></i>
+        <span class="text-[10px] mt-0.5">Studio</span>
+      </button>
+      <button data-tab-target="scanner" class="text-xs font-semibold text-slate-400 flex flex-col items-center">
+        <i class="fa-solid fa-qrcode text-base"></i>
+        <span class="text-[10px] mt-0.5">Scanner</span>
+      </button>
+      <button data-tab-target="admin" class="text-xs font-semibold text-slate-400 flex flex-col items-center">
+        <i class="fa-solid fa-shield-halved text-base"></i>
+        <span class="text-[10px] mt-0.5">Admin</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: EVENTS CATALOG & DISCOVERY                                     -->
+    <!-- ===================================================================== -->
+    <section id="tab-events" data-tab-pane class="space-y-8">
+      
+      <!-- Hero Banner -->
+      <div class="relative rounded-3xl p-8 md:p-12 overflow-hidden border border-indigo-500/20 bg-gradient-to-br from-indigo-950/40 via-slate-900 to-slate-950">
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="relative z-10 max-w-2xl">
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 uppercase tracking-widest inline-flex items-center gap-1.5 mb-4">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-indicator"></span>
+            Live Event Ticketing Platform
+          </span>
+          <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
+            Discover Unforgettable Experiences.
+          </h1>
+          <p class="mt-3 text-slate-400 text-sm md:text-base leading-relaxed">
+            From premier tech summits and hands-on developer code labs to open-air music festivals and intimate jazz nights.
+          </p>
+
+          <!-- Search Bar & Filters -->
+          <div class="mt-6 flex flex-col sm:flex-row gap-3">
+            <div class="relative flex-1">
+              <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+              <input 
+                id="eventSearchInput"
+                type="text" 
+                placeholder="Search events, artists, venues, or topics..." 
+                class="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-900/90 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-indigo-500 transition-colors shadow-inner"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex items-center justify-between flex-wrap gap-4 pt-2">
+        <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+          <button data-category-filter="ALL" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition-all whitespace-nowrap shadow-lg shadow-indigo-600/20">
+            All Events
+          </button>
+          <button data-category-filter="CONFERENCE" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition-all whitespace-nowrap">
+            <i class="fa-solid fa-microphone mr-1 text-blue-400"></i> Conferences
+          </button>
+          <button data-category-filter="CONCERT" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition-all whitespace-nowrap">
+            <i class="fa-solid fa-music mr-1 text-rose-400"></i> Concerts
+          </button>
+          <button data-category-filter="WORKSHOP" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition-all whitespace-nowrap">
+            <i class="fa-solid fa-code mr-1 text-emerald-400"></i> Workshops
+          </button>
+          <button data-category-filter="SEMINAR" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition-all whitespace-nowrap">
+            <i class="fa-solid fa-chalkboard-user mr-1 text-amber-400"></i> Seminars
+          </button>
+        </div>
+
+        <div class="text-xs text-slate-400 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>In-Memory Relational Engine &bull; Real-time Seat Locks</span>
+        </div>
+      </div>
+
+      <!-- Events Card Grid -->
+      <div id="eventsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: MY TICKETS & WAITLIST                                          -->
+    <!-- ===================================================================== -->
+    <section id="tab-my-tickets" data-tab-pane class="hidden space-y-8">
+      <div>
+        <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+          <i class="fa-solid fa-ticket text-indigo-400"></i>
+          <span>My Tickets & Bookings</span>
+        </h2>
+        <p class="text-sm text-slate-400 mt-1">
+          Manage your confirmed digital entry passes, view simulated QR tokens, and inspect FIFO waitlist positions.
+        </p>
+      </div>
+
+      <!-- Tickets Grid -->
+      <div id="myTicketsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Waitlist Section -->
+      <div class="pt-6 border-t border-slate-800/80">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2 mb-3">
+          <i class="fa-solid fa-clock-rotate-left text-amber-400"></i>
+          <span>Active FIFO Waitlist Subscriptions</span>
+        </h3>
+        <p class="text-xs text-slate-400 mb-4">
+          When another attendee cancels their ticket in a sold-out tier, the system automatically allocates the freed ticket to the #1 waitlisted attendee!
+        </p>
+        <div id="myWaitlistList" class="space-y-3">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: ORGANIZER STUDIO                                               -->
+    <!-- ===================================================================== -->
+    <section id="tab-organizer" data-tab-pane class="hidden space-y-8">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+            <i class="fa-solid fa-chart-pie text-indigo-400"></i>
+            <span>Organizer Studio & Analytics</span>
+          </h2>
+          <p class="text-sm text-slate-400 mt-1">
+            Publish events, manage ticket tiers, track real-time revenue, and export attendee manifests.
+          </p>
+        </div>
+        <button onclick="openCreateEventModal()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 font-semibold text-xs text-white flex items-center gap-2 shadow-lg shadow-indigo-600/30">
+          <i class="fa-solid fa-plus"></i>
+          <span>Create New Event</span>
+        </button>
+      </div>
+
+      <!-- KPI Metrics Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div class="glass-panel p-6 rounded-2xl border border-slate-800">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Events Managed</div>
+          <div id="orgEventCount" class="text-3xl font-extrabold text-white mt-2">0</div>
+          <div class="text-xs text-indigo-400 mt-1">Active in platform catalog</div>
+        </div>
+
+        <div class="glass-panel p-6 rounded-2xl border border-slate-800">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Revenue Generated</div>
+          <div id="orgTotalRevenue" class="text-3xl font-extrabold text-emerald-400 mt-2">₹0</div>
+          <div class="text-xs text-emerald-500 mt-1">Gross ticket sales</div>
+        </div>
+
+        <div class="glass-panel p-6 rounded-2xl border border-slate-800">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Tickets Sold</div>
+          <div id="orgTicketsSold" class="text-3xl font-extrabold text-white mt-2">0</div>
+          <div class="text-xs text-slate-400 mt-1">Across all active tiers</div>
+        </div>
+      </div>
+
+      <!-- Events Management Table -->
+      <div class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+        <div class="p-5 border-b border-slate-800/80 flex items-center justify-between">
+          <h3 class="font-bold text-white text-base">Managed Events Catalog</h3>
+          <span class="text-xs text-slate-400">Live Manifest Export Available</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400 bg-slate-900/50">
+                <th class="py-3 px-4">Event Title</th>
+                <th class="py-3 px-4">Category</th>
+                <th class="py-3 px-4">Event Date</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="orgEventsTable">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: VOLUNTEER GATE SCANNER                                         -->
+    <!-- ===================================================================== -->
+    <section id="tab-scanner" data-tab-pane class="hidden space-y-8">
+      <div>
+        <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+          <i class="fa-solid fa-qrcode text-emerald-400"></i>
+          <span>Volunteer Gate Pass Scanner</span>
+        </h2>
+        <p class="text-sm text-slate-400 mt-1">
+          Validate attendee digital tickets at the venue gates, prevent duplicate pass reuse, and log gate check-ins.
+        </p>
+      </div>
+
+      <!-- Scanner Stats -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div class="glass-panel p-5 rounded-2xl border border-slate-800">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Valid Passes</div>
+          <div id="scannerTotalIssued" class="text-2xl font-extrabold text-white mt-1">0</div>
+        </div>
+        <div class="glass-panel p-5 rounded-2xl border border-slate-800">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Gate Check-Ins Done</div>
+          <div id="scannerTotalCheckedIn" class="text-2xl font-extrabold text-emerald-400 mt-1">0</div>
+        </div>
+        <div class="glass-panel p-5 rounded-2xl border border-slate-800">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Turnout Percentage</div>
+          <div id="scannerTurnoutRate" class="text-2xl font-extrabold text-indigo-400 mt-1">0%</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Interactive Validation Box -->
+        <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+          <h3 class="font-bold text-white text-base flex items-center gap-2">
+            <i class="fa-solid fa-barcode text-indigo-400"></i>
+            <span>Validate Ticket Pass</span>
+          </h3>
+
+          <!-- Simulated Laser Scan Box -->
+          <div class="relative h-48 bg-slate-950 rounded-2xl border-2 border-dashed border-slate-700 flex flex-col items-center justify-center overflow-hidden">
+            <div class="scan-line"></div>
+            <i class="fa-solid fa-camera text-4xl text-slate-600 mb-2"></i>
+            <span class="text-xs text-slate-400 font-mono">Camera Scanner Simulator</span>
+            <span class="text-[11px] text-slate-500 mt-1">Align digital QR token within viewport</span>
+          </div>
+
+          <!-- Input Code -->
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Enter Ticket ID or QR Token</label>
+            <div class="flex gap-2">
+              <input 
+                id="scannerTicketInput"
+                type="text" 
+                placeholder="e.g. TKT-2026-001 or QR-..." 
+                class="flex-1 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-mono text-sm focus:outline-none focus:border-indigo-500"
+              />
+              <button 
+                onclick="handleScannerSubmit()"
+                class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 font-bold text-xs text-white flex items-center gap-1.5 shadow-lg shadow-emerald-600/30">
+                <i class="fa-solid fa-check"></i>
+                <span>Verify</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Fast Sample Test Buttons -->
+          <div>
+            <div class="text-xs text-slate-400 mb-2">Quick Test Tickets:</div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="document.getElementById('scannerTicketInput').value='TKT-2026-001'; handleScannerSubmit();" class="px-2.5 py-1 text-xs font-mono rounded bg-slate-800 hover:bg-slate-700 text-slate-300">
+                TKT-2026-001 (Valid)
+              </button>
+              <button onclick="document.getElementById('scannerTicketInput').value='TKT-2026-002'; handleScannerSubmit();" class="px-2.5 py-1 text-xs font-mono rounded bg-slate-800 hover:bg-slate-700 text-slate-300">
+                TKT-2026-002 (Duplicate)
+              </button>
+              <button onclick="document.getElementById('scannerTicketInput').value='TKT-FAKE-999'; handleScannerSubmit();" class="px-2.5 py-1 text-xs font-mono rounded bg-slate-800 hover:bg-slate-700 text-slate-300">
+                TKT-FAKE-999 (Invalid)
+              </button>
+            </div>
+          </div>
+
+          <!-- Validation Result Output Box -->
+          <div id="scannerResultBox" class="hidden"></div>
+        </div>
+
+        <!-- Recent Check-In Stream -->
+        <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-4">
+          <h3 class="font-bold text-white text-base flex items-center justify-between">
+            <span class="flex items-center gap-2">
+              <i class="fa-solid fa-list-check text-indigo-400"></i>
+              <span>Recent Gate Check-In Stream</span>
+            </span>
+            <span class="text-xs text-emerald-400 font-normal flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-indicator"></span>
+              Live Feed
+            </span>
+          </h3>
+
+          <div id="scannerCheckinLogs" class="space-y-3 max-h-[380px] overflow-y-auto pr-1">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 5: ADMIN PLATFORM OVERVIEW                                        -->
+    <!-- ===================================================================== -->
+    <section id="tab-admin" data-tab-pane class="hidden space-y-8">
+      <div>
+        <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+          <i class="fa-solid fa-shield-halved text-purple-400"></i>
+          <span>Admin Platform Overview</span>
+        </h2>
+        <p class="text-sm text-slate-400 mt-1">
+          System health monitoring, 3NF database entity audits, and revenue aggregations.
+        </p>
+      </div>
+
+      <!-- Admin KPIs -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div class="glass-panel p-6 rounded-2xl border border-slate-800">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Platform Gross Turnover</div>
+          <div id="adminPlatformRevenue" class="text-3xl font-extrabold text-emerald-400 mt-2">₹0</div>
+          <div class="text-xs text-emerald-500 mt-1">Across all events & tiers</div>
+        </div>
+
+        <div class="glass-panel p-6 rounded-2xl border border-slate-800">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Catalog Events</div>
+          <div id="adminTotalEvents" class="text-3xl font-extrabold text-white mt-2">0</div>
+          <div class="text-xs text-indigo-400 mt-1">4 Categories (Concert, Conf, Workshop, Seminar)</div>
+        </div>
+
+        <div class="glass-panel p-6 rounded-2xl border border-slate-800">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Registered Platform Users</div>
+          <div id="adminTotalUsers" class="text-3xl font-extrabold text-purple-400 mt-2">0</div>
+          <div class="text-xs text-purple-300 mt-1">4 Distinct User Roles</div>
+        </div>
+      </div>
+
+      <!-- Database Health Table (Simulating Assessment 2 MySQL 8.0 3NF Schema) -->
+      <div class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+        <div class="p-5 border-b border-slate-800/80 flex items-center justify-between">
+          <h3 class="font-bold text-white text-base flex items-center gap-2">
+            <i class="fa-solid fa-database text-indigo-400"></i>
+            <span>Relational Schema Health (Assessment 2 3NF Database)</span>
+          </h3>
+          <span class="text-xs text-slate-400">Engine: MySQL 8.0 In-Memory Mirror</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400 bg-slate-900/50">
+                <th class="py-3 px-4">Entity Table</th>
+                <th class="py-3 px-4">Active Record Count</th>
+                <th class="py-3 px-4">Integrity & Constraint State</th>
+              </tr>
+            </thead>
+            <tbody id="adminDbHealthTable">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 py-8 bg-slate-950 mt-12 text-slate-500 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-slate-300">EventFlow</span>
+        <span>&bull; Full-Stack Event Management & Ticketing Platform</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span>Assessment 1 (Core Java)</span>
+        <span>&bull;</span>
+        <span>Assessment 2 (MySQL 8.0)</span>
+        <span>&bull;</span>
+        <span>Module 3 (Frontend SPA)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS                                                                -->
+  <!-- ===================================================================== -->
+
+  <!-- 1. Event Details Modal -->
+  <div id="eventDetailsModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-slate-900 border border-slate-700/80 rounded-3xl max-w-3xl w-full p-6 md:p-8 max-h-[90vh] overflow-y-auto relative shadow-2xl">
+      <button onclick="closeEventDetailsModal()" class="absolute top-6 right-6 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition-colors">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="eventDetailsContent"></div>
+    </div>
+  </div>
+
+  <!-- 2. Checkout Modal -->
+  <div id="checkoutModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700/80 rounded-3xl max-w-lg w-full p-6 md:p-8 relative shadow-2xl">
+      <button onclick="closeCheckoutModal()" class="absolute top-6 right-6 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition-colors">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+        <i class="fa-solid fa-lock text-indigo-400"></i>
+        <span>Complete Booking</span>
+      </h3>
+      <div id="checkoutContent"></div>
+    </div>
+  </div>
+
+  <!-- 3. Digital Ticket Pass Modal -->
+  <div id="ticketPassModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="relative w-full max-w-md">
+      <button onclick="closeTicketPassModal()" class="absolute -top-12 right-0 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center no-print">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="ticketPassContent"></div>
+    </div>
+  </div>
+
+  <!-- 4. Create Event Modal (Organizer) -->
+  <div id="createEventModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-slate-900 border border-slate-700/80 rounded-3xl max-w-2xl w-full p-6 md:p-8 max-h-[90vh] overflow-y-auto relative shadow-2xl">
+      <button onclick="closeCreateEventModal()" class="absolute top-6 right-6 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition-colors">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 class="text-xl font-bold text-white mb-2 flex items-center gap-2">
+        <i class="fa-solid fa-calendar-plus text-indigo-400"></i>
+        <span>Create New Event</span>
+      </h3>
+      <p class="text-xs text-slate-400 mb-6">Configure event parameters, category attributes, and dynamic ticket tiers.</p>
+      
+      <form id="createEventForm" onsubmit="handleCreateEventSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Event Title</label>
+          <input id="newEventTitle" type="text" required placeholder="e.g. NextGen AI Summit 2027" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-indigo-500" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Category</label>
+            <select id="newEventCategory" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-indigo-500">
+              <option value="CONFERENCE">CONFERENCE</option>
+              <option value="CONCERT">CONCERT</option>
+              <option value="WORKSHOP">WORKSHOP</option>
+              <option value="SEMINAR">SEMINAR</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Event Date & Time</label>
+            <input id="newEventDate" type="datetime-local" required class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-indigo-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Description</label>
+          <textarea id="newEventDesc" rows="3" required placeholder="Comprehensive description of the event..." class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-indigo-500"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Banner Image URL</label>
+          <input id="newEventBanner" type="url" placeholder="https://images.unsplash.com/photo-..." class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-indigo-500" />
+        </div>
+
+        <div class="pt-4 border-t border-slate-800">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2">Initial Ticket Tier</h4>
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Tier Name</label>
+              <input id="newTierName" type="text" value="Standard Pass" required class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Price (₹)</label>
+              <input id="newTierPrice" type="number" value="999" required min="0" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Capacity</label>
+              <input id="newTierCapacity" type="number" value="100" required min="1" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs" />
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full mt-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 font-bold text-white shadow-xl shadow-indigo-600/30 transition-all flex items-center justify-center gap-2">
+          <i class="fa-solid fa-plus"></i>
+          <span>Publish Event & Open Ticketing</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/waitlist.js"></script>
+  <script src="js/booking.js"></script>
+  <script src="js/scanner.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    function openCreateEventModal() {
+      document.getElementById('createEventModal').classList.remove('hidden');
+      // Set default date to 30 days from now
+      const d = new Date();
+      d.setDate(d.getDate() + 30);
+      document.getElementById('newEventDate').value = d.toISOString().slice(0, 16);
+    }
+
+    function closeCreateEventModal() {
+      document.getElementById('createEventModal').classList.add('hidden');
+    }
+
+    function handleCreateEventSubmit(e) {
+      e.preventDefault();
+      const user = AuthService.getCurrentUser();
+      
+      const title = document.getElementById('newEventTitle').value;
+      const category = document.getElementById('newEventCategory').value;
+      const eventDate = document.getElementById('newEventDate').value;
+      const description = document.getElementById('newEventDesc').value;
+      const banner = document.getElementById('newEventBanner').value || 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&auto=format&fit=crop&q=80';
+      
+      const tierName = document.getElementById('newTierName').value;
+      const tierPrice = document.getElementById('newTierPrice').value;
+      const tierCapacity = document.getElementById('newTierCapacity').value;
+
+      try {
+        const created = AnalyticsService.createEvent({
+          title,
+          description,
+          category,
+          eventDate,
+          venueId: 'VEN-101',
+          organizer: user,
+          tiers: [{ name: tierName, price: tierPrice, capacity: tierCapacity }],
+          extraDetails: { banner }
+        });
+
+        closeCreateEventModal();
+        showToast(`Event "${created.title}" successfully published!`, 'success');
+        renderEventsCatalog();
+        renderOrganizerDashboard();
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+  </script>
+</body>
+</html>

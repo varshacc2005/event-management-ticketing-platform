@@ -1,6 +1,9 @@
 # Event Management & Ticketing Platform
 
-A plain Java in-memory console application for an **Event Management & Ticketing Platform**, implementing core organizer and attendee flows with class hierarchies, interface contracts, custom exceptions (checked & unchecked), and deliberate usage of Java Collections (`List`, `Set`, `Map`, `Queue`).
+A full-stack, enterprise-grade **Event Management & Ticketing Platform** built across three cohesive modules:
+1. **Assessment 1 (Core Java Backend Logic):** Object-Oriented Domain Architecture, Custom Exception Hierarchies (`EventSoldOutException`, `InvalidBookingException`), Interface Contracts, and In-Memory Java Collections (`List`, `Set`, `Map`, `Queue`).
+2. **Assessment 2 (Relational Database Architecture):** Production-grade MySQL 8.0 database normalized to 3NF across 9 tables, reporting views, indexing, 10 complex business queries, and atomic multi-table transactions (`COMMIT` / `ROLLBACK`).
+3. **Assessment 3 / Module 3 (Interactive Web Frontend):** Zero-configuration Single-Page Application (SPA) with role-based dashboards (Attendee, Organizer, Volunteer, Admin), digital QR passes, FIFO waitlist auto-promotion, gate scanner, and local state persistence.
 
 ---
 
@@ -10,28 +13,20 @@ A plain Java in-memory console application for an **Event Management & Ticketing
 event-management-ticketing-platform/
 ├── bin/                             # Compiled Java bytecodes (.class files)
 │   └── com/eventplatform/
-├── src/                             # [PRIMARY SOURCE DIRECTORY] Modular Java Package Architecture
-│   └── com/eventplatform/
-│       ├── app/
-│       │   └── MainConsoleApp.java  # CLI Entry Point & Automated Showcase Driver
-│       ├── exception/
-│       │   ├── EventSoldOutException.java      # Custom Checked Exception
-│       │   ├── InvalidBookingException.java   # Custom Checked Exception
-│       │   └── BookingNotFoundException.java  # Custom Unchecked Exception
-│       ├── model/
-│       │   ├── User.java                       # Abstract Base Class
-│       │   ├── Attendee.java                   # Subclass of User
-│       │   ├── Organizer.java                  # Subclass of User
-│       │   ├── Event.java                      # Abstract Base Class
-│       │   ├── ConcertEvent.java               # Subclass of Event
-│       │   ├── ConferenceEvent.java            # Subclass of Event
-│       │   ├── TicketTier.java                 # Tier Metadata
-│       │   ├── Ticket.java                     # Issued Ticket Record
-│       │   └── WaitlistEntry.java              # Queue Payload
-│       └── service/
-│           ├── Bookable.java                   # Core Interface Contract
-│           └── EventManagementService.java     # In-Memory Service (List, Set, Map, Queue)
-├── Daily task/                      # Daily progress documentation
+├── frontend/                        # [MODULE 3] Single-Page Application (Web Frontend)
+│   ├── index.html                   # Responsive SPA layout, modals & role navigation
+│   ├── README.md                    # Frontend user guide & technical manual
+│   ├── css/
+│   │   └── styles.css               # Perforated ticket passes, glassmorphism, scanner & print media
+│   └── js/
+│       ├── data.js                  # In-memory & LocalStorage state matching MySQL seed.sql
+│       ├── auth.js                  # Session state & 4-role switcher (Attendee, Organiser, Volunteer, Admin)
+│       ├── booking.js               # Capacity checks, 4-ticket ceiling rule & ticket generation
+│       ├── waitlist.js              # FIFO waitlist queue engine & cancellation auto-promotion
+│       ├── scanner.js               # Volunteer gate validator, duplicate pass alert & turnout stats
+│       ├── analytics.js             # Organizer KPIs, admin platform overview & CSV manifest export
+│       └── app.js                   # UI controller, routing, reactive filters & SVG QR generator
+├── Daily task/                      # Complete 15-Day Progress Documentation
 │   ├── day1/day1.md                 # Day 1: Setup & GitHub repo initialization
 │   ├── day2/day2.md                 # Day 2: Initial single-class domain modeling
 │   ├── day3/day3.md                 # Day 3: Class hierarchy, interfaces & custom exceptions
@@ -41,7 +36,12 @@ event-management-ticketing-platform/
 │   ├── day7/day7.md                 # Day 7: Testing, debugging & documentation
 │   ├── day8/day8.md                 # Day 8: Database design, 3NF schema & seed data
 │   ├── day9/day9.md                 # Day 9: Business queries, joins, aggregations & indexes
-│   └── day10/day10.md               # Day 10: Multi-table transactions, ACID, AI validation & viva
+│   ├── day10/day10.md               # Day 10: Multi-table transactions, ACID, AI validation & viva
+│   ├── day11/day11.md               # Day 11: Frontend UI/UX architecture, navigation & event catalog
+│   ├── day12/day12.md               # Day 12: Event details, multi-tier booking & digital QR passes
+│   ├── day13/day13.md               # Day 13: FIFO waitlist queue engine & cancellation auto-promotion
+│   ├── day14/day14.md               # Day 14: Role portals (Organizer studio, volunteer scanner, admin)
+│   └── day15/day15.md               # Day 15: Full-stack integration, testing & project completion
 └── Project/                         # Core Project Files
     ├── database/                    # [ASSESSMENT 2] Relational Database (MySQL 8.0)
     │   ├── schema.sql               # 3NF Schema: 9 tables, constraints, indexes & view
@@ -53,48 +53,92 @@ event-management-ticketing-platform/
     └── src/                         # Modular Java Package Architecture (com.eventplatform.*)
 ```
 
-> [!NOTE]
-> `Project/database/` contains the complete **Assessment 2 SQL Checkpoint** implementation, while `Project/src/` contains the Core Java console application.
+---
+
+## 2. 15-Day Milestone Roadmap
+
+| Day | Module / Focus | Description | Status |
+|---|---|---|---|
+| **Day 1** | Core Setup | Environment setup, Git repository initialization, and workspace structure. | Completed |
+| **Day 2** | Domain Modeling | Single-class event domain modeling and core business attributes. | Completed |
+| **Day 3** | OOP & Contracts | Class hierarchy (`Event`, `ConcertEvent`, `ConferenceEvent`), `Bookable` interface, custom exceptions. | Completed |
+| **Day 4** | Collections & CLI | `List`, `Set`, `Map`, `Queue` waitlist auto-promotion engine and interactive CLI. | Completed |
+| **Day 5** | Auth Architecture | Module 1 authentication domain models (`AuthUser`, `Admin`, `Organiser`, `AuthAttendee`, `Volunteer`). | Completed |
+| **Day 6** | Auth Services | `AuthService` implementation, email indexing, password hashing, and login console loop. | Completed |
+| **Day 7** | Quality & Viva | Windows character encoding fixes, validation edge cases, and Module 1 documentation. | Completed |
+| **Day 8** | Database Design | 3NF relational schema across 9 tables, foreign keys, constraints, and 20+ seed rows per table. | Completed |
+| **Day 9** | SQL Queries & Tuning | 10 business questions, `INNER`/`LEFT`/`RIGHT`/`FULL JOIN` emulation, `GROUP BY`, and `EXPLAIN`. | Completed |
+| **Day 10** | Transactions & ACID | Multi-table atomic `COMMIT` & `ROLLBACK`, ACID viva guide, and AI query Cartesian fix. | Completed |
+| **Day 11** | Frontend UI & Catalog | Frontend scaffolding, responsive Tailwind UI, role switcher, and event catalog discovery. | Completed |
+| **Day 12** | Booking & QR Passes | Event details modal, ticket tier selector, 4-ticket ceiling rule, checkout, and QR boarding passes. | Completed |
+| **Day 13** | Waitlist Engine | Sold-out handling, FIFO waitlist queue enqueuing, cancellation flow, and live auto-promotion. | Completed |
+| **Day 14** | Role-Based Portals | Organizer Studio (wizard & CSV manifest), Volunteer Scanner (validation & duplicates), Admin KPIs. | Completed |
+| **Day 15** | Full-Stack Integration | Bidirectional LocalStorage persistence, seed reset button, cross-browser testing, and review. | Completed |
 
 ---
 
-## 2. Confirmation on Application Type
+## 3. How to Launch and Run
 
-**YES, this is strictly a TERMINAL / CONSOLE Application (CLI).**
-No GUI, no Web UI, no Spring, and no external database are required or used. The application runs entirely within the terminal using standard I/O (`System.out.println` and `Scanner` keyboard input).
+### A. Launching the Web Frontend (Module 3)
+
+The frontend is a standalone, client-side Single-Page Application with zero required build steps:
+
+#### Option 1: Direct File Launch
+Double-click `frontend/index.html` or open it directly in your browser:
+```text
+frontend/index.html
+```
+
+#### Option 2: Using Node / npx
+```bash
+npx serve frontend -p 3000
+```
+Open `http://localhost:3000` in your browser.
+
+#### Option 3: Using Python HTTP Server
+```bash
+python -m http.server 8000 --directory frontend
+```
+Open `http://localhost:8000` in your browser.
 
 ---
 
-## 3. Core Flows Implemented in Memory
+### B. Launching the Core Java CLI (Assessment 1)
 
-1. **Flow 1: Event & Ticket Tier Management (Organizer Flow)**:
-   - Creating Concert & Conference events with specialized attributes (headliner artist, backstage access, keynote speakers, track sessions).
-   - Setting up ticket tiers (VIP, Standard, Early Bird) with prices and capacities.
-2. **Flow 2: Ticket Booking, Cancellation & Waitlist Queue Engine (Attendee Flow)**:
-   - Booking tickets with tier selection & ticket limit rules (max 4 tickets per attendee per event).
-   - Enqueuing attendees into a FIFO `Queue<WaitlistEntry>` when a tier is sold out (`EventSoldOutException`).
-   - Automatically polling the waitlist `Queue` and issuing tickets to waitlisted attendees upon ticket cancellation.
+#### Step 1: Compile the Java Application
+```bash
+javac -d bin Project/src/com/eventplatform/model/*.java Project/src/com/eventplatform/exception/*.java Project/src/com/eventplatform/service/*.java Project/src/com/eventplatform/app/*.java
+```
+
+#### Step 2: Run Execution Modes
+
+- **Automated Technical Feature Showcase:**
+  ```bash
+  java -cp bin com.eventplatform.app.MainConsoleApp --demo
+  ```
+
+- **Interactive Terminal Menu System:**
+  ```bash
+  java -cp bin com.eventplatform.app.MainConsoleApp
+  ```
 
 ---
 
-## 4. Execution Commands
+### C. Running Database Scripts (Assessment 2)
 
-### Step 1: Compile the Java Application
-Run the following command from the root directory:
-```bash
-javac -d bin src/com/eventplatform/model/*.java src/com/eventplatform/exception/*.java src/com/eventplatform/service/*.java src/com/eventplatform/app/*.java
+Connect to your local MySQL 8.0 instance and execute:
+```sql
+SOURCE Project/database/schema.sql;
+SOURCE Project/database/seed.sql;
+SOURCE Project/database/queries.sql;
 ```
 
-### Step 2: Run Execution Modes
+---
 
-#### Option A: Automated Technical Feature Showcase (Recommended for Testing)
-Demonstrates both flows, exceptions, collections, and waitlist queue auto-promotion automatically:
-```bash
-java -cp bin com.eventplatform.app.MainConsoleApp --demo
-```
-
-#### Option B: Interactive Terminal Menu System
-Launches the interactive command-line menu:
-```bash
-java -cp bin com.eventplatform.app.MainConsoleApp
-```
+## 4. Frontend Key Highlights
+- **Instant Role Switcher:** Dropdown in the header allows testing all four personas (`ATTENDEE`, `ORGANISER`, `VOLUNTEER`, `ADMIN`) on the fly.
+- **Strict Business Rules:** Prevents any attendee from booking more than 4 tickets per event.
+- **FIFO Waitlist Queue & Auto-Promotion:** When an attendee cancels a ticket, the released capacity is immediately auto-allocated to the #1 waitlisted attendee with real-time celebratory toast alerts.
+- **Volunteer Gate Scanner:** Verifies tickets, blocks duplicate scans with prior scan timestamps, and tracks live turnout metrics.
+- **Manifest Export:** Organizers can export full attendee rosters as `.csv` files.
+- **One-Click Reset:** "Reset Demo Data" restores all tables to the ground-truth relational dataset from `seed.sql`.
