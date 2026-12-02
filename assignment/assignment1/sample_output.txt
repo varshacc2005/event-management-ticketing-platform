@@ -1,0 +1,14 @@
+﻿=== Assignment 1: Functional Interfaces (Predicate, Function, Consumer) ===
+Total students in collection: 12
+Students scoring 50 or above:
+------------------------------------------------------------------
+ID: 101  | Name: Aarav Sharma       | Marks:  92 | Status: PASS
+ID: 103  | Name: Rohan Verma        | Marks:  78 | Status: PASS
+ID: 104  | Name: Sneha Iyer         | Marks:  50 | Status: PASS
+ID: 106  | Name: Ananya Gupta       | Marks:  86 | Status: PASS
+ID: 107  | Name: Karthik Rao        | Marks:  64 | Status: PASS
+ID: 109  | Name: Siddharth Joshi    | Marks:  73 | Status: PASS
+ID: 110  | Name: Pooja Deshmukh     | Marks:  95 | Status: PASS
+ID: 111  | Name: Nikhil Menon       | Marks:  55 | Status: PASS
+------------------------------------------------------------------
+Passed count: 8 / 12

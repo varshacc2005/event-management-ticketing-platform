@@ -1,0 +1,31 @@
+﻿====================================================================
+             STUDENT PERFORMANCE REPORT (MODERN JAVA)
+====================================================================
+Total Students  : 12
+Passed (>= 50)  : 8
+Failed (< 50)   : 4
+Highest Mark    : 95
+Average Mark    : 62.83
+--------------------------------------------------------------------
+| ID   | Name               | Marks | Grade | Status |
+--------------------------------------------------------------------
+| 101  | Aarav Sharma       |    92 | A+    | PASS   |
+| 102  | Diya Patel         |    45 | F     | FAIL   |
+| 103  | Rohan Verma        |    78 | B     | PASS   |
+| 104  | Sneha Iyer         |    50 | D     | PASS   |
+| 105  | Vikram Nair        |    38 | F     | FAIL   |
+| 106  | Ananya Gupta       |    86 | A     | PASS   |
+| 107  | Karthik Rao        |    64 | C     | PASS   |
+| 108  | Meera Krishnan     |    49 | F     | FAIL   |
+| 109  | Siddharth Joshi    |    73 | B     | PASS   |
+| 110  | Pooja Deshmukh     |    95 | A+    | PASS   |
+| 111  | Nikhil Menon       |    55 | D     | PASS   |
+| 112  | Tanvi Kulkarni     |    29 | F     | FAIL   |
+--------------------------------------------------------------------
+Optional Search Results:
+  - Search ID 106 : Found -> Ananya Gupta (Marks: 86, Grade: A)
+  - Search ID 999 : No student found with ID 999
+====================================================================
+
+Direct Optional check -> Found top scorer: Pooja Deshmukh (95, Grade A+)
+Direct Optional check -> No student exists with ID 404 (handled safely).

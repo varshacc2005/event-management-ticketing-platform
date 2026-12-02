@@ -1,0 +1,40 @@
+# Java Functional Programming & Modern Java Assignments
+
+This folder contains two separate Java assignments, their captured sample outputs, and a one-page explanation of the functional interfaces and stream operations used.
+
+## Structure
+
+```text
+assignment/
+├── README.md
+├── EXPLANATION.md
+├── assignment1/
+│   ├── Student.java
+│   ├── StudentFilterApp.java
+│   └── sample_output.txt
+└── assignment2/
+    ├── Student.java
+    ├── StudentStreamReportApp.java
+    └── sample_output.txt
+```
+
+## Assignment 1 — Functional Interfaces (`Predicate`, `Function`, `Consumer`)
+- **Source:** [`assignment1/Student.java`](assignment1/Student.java), [`assignment1/StudentFilterApp.java`](assignment1/StudentFilterApp.java)
+- **Sample Output:** [`assignment1/sample_output.txt`](assignment1/sample_output.txt)
+- **Run:**
+  ```powershell
+  javac assignment/assignment1/*.java
+  java -cp assignment/assignment1 StudentFilterApp
+  ```
+
+## Assignment 2 — Modern Java (8–21) (`Stream`, `Optional`, `switch` expression, Text Blocks)
+- **Source:** [`assignment2/Student.java`](assignment2/Student.java), [`assignment2/StudentStreamReportApp.java`](assignment2/StudentStreamReportApp.java)
+- **Sample Output:** [`assignment2/sample_output.txt`](assignment2/sample_output.txt)
+- **Run:**
+  ```powershell
+  javac assignment/assignment2/*.java
+  java -cp assignment/assignment2 StudentStreamReportApp
+  ```
+
+## Explanation
+- See [`EXPLANATION.md`](EXPLANATION.md) for a concise one-page overview of `Predicate`, `Function`, `Consumer`, `Stream` pipelines, `Optional`, `switch` expressions, and text blocks.
