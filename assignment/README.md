@@ -9,16 +9,19 @@ assignment/
 ├── README.md
 ├── EXPLANATION.md
 ├── assignment1/
+│   ├── README.md
 │   ├── Student.java
 │   ├── StudentFilterApp.java
 │   └── sample_output.txt
 └── assignment2/
+    ├── README.md
     ├── Student.java
     ├── StudentStreamReportApp.java
     └── sample_output.txt
 ```
 
 ## Assignment 1 — Functional Interfaces (`Predicate`, `Function`, `Consumer`)
+- **README:** [`assignment1/README.md`](assignment1/README.md) (Question & Implementation Summary)
 - **Source:** [`assignment1/Student.java`](assignment1/Student.java), [`assignment1/StudentFilterApp.java`](assignment1/StudentFilterApp.java)
 - **Sample Output:** [`assignment1/sample_output.txt`](assignment1/sample_output.txt)
 - **Run:**
@@ -28,6 +31,7 @@ assignment/
   ```
 
 ## Assignment 2 — Modern Java (8–21) (`Stream`, `Optional`, `switch` expression, Text Blocks)
+- **README:** [`assignment2/README.md`](assignment2/README.md) (Question & Implementation Summary)
 - **Source:** [`assignment2/Student.java`](assignment2/Student.java), [`assignment2/StudentStreamReportApp.java`](assignment2/StudentStreamReportApp.java)
 - **Sample Output:** [`assignment2/sample_output.txt`](assignment2/sample_output.txt)
 - **Run:**
