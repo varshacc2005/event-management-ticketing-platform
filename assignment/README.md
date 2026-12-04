@@ -40,5 +40,10 @@ assignment/
   java -cp assignment/assignment2 StudentStreamReportApp
   ```
 
+## Assignment 3 — Git Fundamentals and Collaboration
+- **README & Terminal Output:** [`assignment3/README.md`](assignment3/README.md)
+- **Project Source:** [`assignment3/student-record-app/`](assignment3/student-record-app/)
+- **Local Repository Archive (with `.git` history):** [`assignment3/student-record-app.zip`](assignment3/student-record-app.zip)
+
 ## Explanation
 - See [`EXPLANATION.md`](EXPLANATION.md) for a concise one-page overview of `Predicate`, `Function`, `Consumer`, `Stream` pipelines, `Optional`, `switch` expressions, and text blocks.
