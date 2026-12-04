@@ -2,7 +2,6 @@
 
 ## Deliverables
 - **Project Source:** [`student-record-app/`](student-record-app/) (Java/Maven Student Record Application)
-- **Local Repository Archive (with full `.git` history):** [`student-record-app.zip`](student-record-app.zip)
 - **GitHub Repository:** `https://github.com/varshacc2005/event-management-ticketing-platform.git`
 
 ---
