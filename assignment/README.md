@@ -44,5 +44,10 @@ assignment/
 - **README & Terminal Output:** [`assignment3/README.md`](assignment3/README.md)
 - **Project Source:** [`assignment3/student-record-app/`](assignment3/student-record-app/)
 
+## Assignment 4 — Maven, IDE, and Debugging
+- **Report & Debugging Analysis:** [`assignment4/README.md`](assignment4/README.md)
+- **Project Source:** [`assignment4/student-grade-analyzer/`](assignment4/student-grade-analyzer/)
+- **Captured Build & Test Output:** [`assignment4/test-output.txt`](assignment4/test-output.txt)
+
 ## Explanation
 - See [`EXPLANATION.md`](EXPLANATION.md) for a concise one-page overview of `Predicate`, `Function`, `Consumer`, `Stream` pipelines, `Optional`, `switch` expressions, and text blocks.
