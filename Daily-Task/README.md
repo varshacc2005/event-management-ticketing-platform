@@ -1,6 +1,6 @@
-# Java Developer Training Portfolio (Days 1–18)
+# Java Developer Training Portfolio (Days 1–19)
 
-This folder contains structured, executable Java implementations and documentation for every syllabus topic from **Day 1 to Day 18** (verified on **OpenJDK 17**).
+This folder contains structured, executable Java & SQL implementations and documentation for every syllabus topic from **Day 1 to Day 19** (verified on **OpenJDK 17** and **Python 3 / SQLite**).
 
 > **Note:** Previous project-milestone logs remain preserved in [`../Daily task/`](../Daily%20task/).
 
@@ -26,3 +26,4 @@ This folder contains structured, executable Java implementations and documentati
 | **Day 16** | Version Control — Git | [`git-fundamentals-demo.ps1`](Day-16/Task-1/git-fundamentals-demo.ps1), [`git-branch-merge-rebase-demo.ps1`](Day-16/Task-2/git-branch-merge-rebase-demo.ps1) | [`README.md`](Day-16/README.md) · [`USAGE.md`](Day-16/USAGE.md) |
 | **Day 17** | Maven & IDE Debugging | [`pom.xml`](Day-17/Task-1/pom.xml), [`MavenProjectDemoApp.java`](Day-17/Task-1/src/main/java/com/training/day17/MavenProjectDemoApp.java), [`DebuggingWorkflowApp.java`](Day-17/Task-2/DebuggingWorkflowApp.java) | [`README.md`](Day-17/README.md) · [`USAGE.md`](Day-17/USAGE.md) |
 | **Day 18** | AI Debugging & Stack Traces | [`BuggyTicketCheckoutApp.java`](Day-18/Task-1/BuggyTicketCheckoutApp.java), [`FixedTicketCheckoutApp.java`](Day-18/Task-2/FixedTicketCheckoutApp.java) | [`README.md`](Day-18/README.md) · [`StackTraceAnalysis.md`](Day-18/StackTraceAnalysis.md) · [`USAGE.md`](Day-18/USAGE.md) |
+| **Day 19** | Relational DB Concepts & CRUD Operations | [`schema_and_normalization.sql`](Day-19/Task-1/schema_and_normalization.sql), [`crud_operations.sql`](Day-19/Task-2/crud_operations.sql), [`run_day19_sql.py`](Day-19/run_day19_sql.py) | [`README.md`](Day-19/README.md) · [`NormalizationGuide.md`](Day-19/NormalizationGuide.md) · [`USAGE.md`](Day-19/USAGE.md) |
