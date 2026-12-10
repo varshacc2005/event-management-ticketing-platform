@@ -49,5 +49,11 @@ assignment/
 - **Project Source:** [`assignment4/student-grade-analyzer/`](assignment4/student-grade-analyzer/)
 - **Captured Build & Test Output:** [`assignment4/test-output.txt`](assignment4/test-output.txt)
 
+## Assignment 5 — SQL and Database
+- **Report, Schema Diagram & Explanations:** [`assignment5/README.md`](assignment5/README.md)
+- **SQL Script:** [`assignment5/student_course_db.sql`](assignment5/student_course_db.sql)
+- **Python Runner:** [`assignment5/run_assignment5.py`](assignment5/run_assignment5.py)
+- **Captured Query Outputs:** [`assignment5/query_outputs.txt`](assignment5/query_outputs.txt)
+
 ## Explanation
 - See [`EXPLANATION.md`](EXPLANATION.md) for a concise one-page overview of `Predicate`, `Function`, `Consumer`, `Stream` pipelines, `Optional`, `switch` expressions, and text blocks.

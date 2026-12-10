@@ -1,0 +1,101 @@
+========================================================================
+Assignment 5 — SQL & Database Query Outputs (SQLite 3)
+========================================================================
+
+--- Query 1: SELECT student_id, full_name, department, cgpa ---
+student_id | full_name      | department             | cgpa
+-----------+----------------+------------------------+-----
+6          | Diya Krishnan  | Computer Science       | 9.45
+2          | Ananya Nair    | Information Technology | 9.2 
+9          | Aditya Joshi   | Computer Science       | 9.1 
+1          | Aarav Sharma   | Computer Science       | 8.95
+12         | Neha Gupta     | Information Technology | 8.3 
+5          | Karthik Menon  | Information Technology | 8.1 
+10         | Pooja Kulkarni | Information Technology | 7.95
+3          | Rohan Verma    | Computer Science       | 7.8 
+(8 row(s))
+
+--- Query 2: SELECT student_id, full_name, department, cgpa ---
+student_id | full_name     | department             | cgpa
+-----------+---------------+------------------------+-----
+6          | Diya Krishnan | Computer Science       | 9.45
+2          | Ananya Nair   | Information Technology | 9.2 
+9          | Aditya Joshi  | Computer Science       | 9.1 
+1          | Aarav Sharma  | Computer Science       | 8.95
+8          | Sneha Reddy   | Electronics            | 8.65
+4          | Meera Iyer    | Electronics            | 8.4 
+12         | Neha Gupta    | Information Technology | 8.3 
+5          | Karthik Menon | Information Technology | 8.1 
+(8 row(s))
+
+--- Query 3: SELECT student_id, full_name, email, department ---
+student_id | full_name    | email                | department            
+-----------+--------------+----------------------+-----------------------
+1          | Aarav Sharma | aarav.sharma@uni.edu | Computer Science      
+2          | Ananya Nair  | ananya.nair@uni.edu  | Information Technology
+9          | Aditya Joshi | aditya.joshi@uni.edu | Computer Science      
+(3 row(s))
+
+--- Query 4: SELECT ---
+student_id | full_name      | course_code | course_name                 | score | grade
+-----------+----------------+-------------+-----------------------------+-------+------
+6          | Diya Krishnan  | CS301       | Database Management Systems | 96.0  | A+   
+2          | Ananya Nair    | CS301       | Database Management Systems | 94.0  | A+   
+1          | Aarav Sharma   | CS301       | Database Management Systems | 91.0  | A+   
+3          | Rohan Verma    | CS301       | Database Management Systems | 74.0  | B    
+6          | Diya Krishnan  | CS302       | Operating Systems           | 92.0  | A+   
+9          | Aditya Joshi   | CS302       | Operating Systems           | 88.0  | A    
+11         | Siddharth Rao  | CS302       | Operating Systems           | 64.0  | C    
+9          | Aditya Joshi   | CS401       | Applied Machine Learning    | 90.5  | A+   
+2          | Ananya Nair    | CS401       | Applied Machine Learning    | 89.5  | A    
+8          | Sneha Reddy    | EC204       | Digital Signal Processing   | 85.0  | A    
+4          | Meera Iyer     | EC204       | Digital Signal Processing   | 82.0  | A    
+7          | Vikram Patel   | EC204       | Digital Signal Processing   | 68.0  | C    
+1          | Aarav Sharma   | IT305       | Cloud & DevOps Foundations  | 86.0  | A    
+5          | Karthik Menon  | IT305       | Cloud & DevOps Foundations  | 79.5  | B+   
+10         | Pooja Kulkarni | IT305       | Cloud & DevOps Foundations  | 76.0  | B+   
+(15 row(s))
+
+--- Query 5: SELECT ---
+student_id | full_name      | course_code | course_name                 | grade
+-----------+----------------+-------------+-----------------------------+------
+1          | Aarav Sharma   | CS301       | Database Management Systems | A+   
+1          | Aarav Sharma   | IT305       | Cloud & DevOps Foundations  | A    
+2          | Ananya Nair    | CS301       | Database Management Systems | A+   
+2          | Ananya Nair    | CS401       | Applied Machine Learning    | A    
+3          | Rohan Verma    | CS301       | Database Management Systems | B    
+4          | Meera Iyer     | EC204       | Digital Signal Processing   | A    
+5          | Karthik Menon  | IT305       | Cloud & DevOps Foundations  | B+   
+6          | Diya Krishnan  | CS301       | Database Management Systems | A+   
+6          | Diya Krishnan  | CS302       | Operating Systems           | A+   
+7          | Vikram Patel   | EC204       | Digital Signal Processing   | C    
+8          | Sneha Reddy    | EC204       | Digital Signal Processing   | A    
+9          | Aditya Joshi   | CS302       | Operating Systems           | A    
+9          | Aditya Joshi   | CS401       | Applied Machine Learning    | A+   
+10         | Pooja Kulkarni | IT305       | Cloud & DevOps Foundations  | B+   
+11         | Siddharth Rao  | CS302       | Operating Systems           | C    
+12         | Neha Gupta     | NONE        | Not Enrolled                | None 
+(16 row(s))
+
+--- Query 6: SELECT ---
+course_code | course_name                 | enrolled_students | avg_score
+------------+-----------------------------+-------------------+----------
+CS401       | Applied Machine Learning    | 2                 | 90.0     
+CS301       | Database Management Systems | 4                 | 88.75    
+CS302       | Operating Systems           | 3                 | 81.33    
+IT305       | Cloud & DevOps Foundations  | 3                 | 80.5     
+EC204       | Digital Signal Processing   | 3                 | 78.33    
+(5 row(s))
+
+--- Query 7: SELECT enrollment_id, student_id, course_id, score, grade ---
+enrollment_id | student_id | course_id | score | grade
+--------------+------------+-----------+-------+------
+1016          | 12         | 106       | 87.5  | A    
+(1 row(s))
+
+--- Query 8: SELECT enrollment_id, student_id, course_id, score, grade ---
+enrollment_id | student_id | course_id | score | grade
+--------------+------------+-----------+-------+------
+(0 row(s))
+
+[PASS] All Assignment 5 queries and COMMIT/ROLLBACK checks verified.
