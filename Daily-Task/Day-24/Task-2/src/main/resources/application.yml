@@ -1,0 +1,7 @@
+app:
+  name: Event Management & Ticketing Platform
+  environment-label: default
+
+spring:
+  profiles:
+    active: dev
