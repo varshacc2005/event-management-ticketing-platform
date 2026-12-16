@@ -1,0 +1,8 @@
+# Module 6: YAML configuration for the 'dev' Spring profile
+spring:
+  jpa:
+    show-sql: true
+logging:
+  level:
+    com.varsha.eventmanagementticketingplatform: INFO
+    org.springframework.security: INFO

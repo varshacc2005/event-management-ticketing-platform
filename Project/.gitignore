@@ -1,0 +1,26 @@
+# Build output
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# Local configuration & secrets
+.env
+.env.*
+application-local.properties
+**/application-local.properties
+
+# Temporary & backup files
+backup-swagger-*/
+*.bak
+*.tmp
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

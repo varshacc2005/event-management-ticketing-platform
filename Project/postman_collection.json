@@ -1,0 +1,176 @@
+{
+  "info": {
+    "name": "Event Management & Ticketing Platform API",
+    "description": "End-to-end API collection for Event Management & Ticketing Platform.\n\nExecution Order:\n1. Register / Login (sets JWT token)\n2. Create Event (ORGANISER) -> Approve Event (ADMIN) -> Publish Event (ORGANISER)\n3. Create Ticket Category (ORGANISER)\n4. Create Booking (ATTENDEE) -> Simulate Payment (Success or Failed)\n5. Get Tickets (ATTENDEE)\n6. Verify Ticket & Check-In (ORGANISER / ADMIN / assigned VOLUNTEER)\n7. Complete Event (ORGANISER) -> Submit Feedback (ATTENDEE)\n8. View Analytics (ORGANISER)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "jwtToken", "value": "" },
+    { "key": "eventId", "value": "1" },
+    { "key": "categoryId", "value": "1" },
+    { "key": "bookingId", "value": "1" },
+    { "key": "failedBookingId", "value": "2" },
+    { "key": "qrPayload", "value": "TKT-REPLACE-WITH-CODE" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      { "key": "token", "value": "{{jwtToken}}", "type": "string" }
+    ]
+  },
+  "item": [
+    {
+      "name": "1. Auth - Register Attendee",
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Jane Attendee\",\n  \"email\": \"attendee@example.com\",\n  \"password\": \"ChangeMe123!\",\n  \"phone\": \"9876543210\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/auth/register", "host": ["{{baseUrl}}"], "path": ["api", "auth", "register"] }
+      }
+    },
+    {
+      "name": "2. Auth - Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "var json = pm.response.json();",
+              "if (json.token) { pm.collectionVariables.set('jwtToken', json.token); }"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"attendee@example.com\",\n  \"password\": \"ChangeMe123!\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] }
+      }
+    },
+    {
+      "name": "3. Events - Create Event (ORGANISER)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Spring Boot Summit\",\n  \"description\": \"Annual Java and Spring conference\",\n  \"venue\": \"Convention Center Hall A\",\n  \"startDate\": \"2027-05-10T09:00:00\",\n  \"endDate\": \"2027-05-10T18:00:00\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/events", "host": ["{{baseUrl}}"], "path": ["api", "events"] }
+      }
+    },
+    {
+      "name": "4. Events - Approve Event (ADMIN)",
+      "request": {
+        "method": "PATCH",
+        "url": { "raw": "{{baseUrl}}/api/events/{{eventId}}/approve", "host": ["{{baseUrl}}"], "path": ["api", "events", "{{eventId}}", "approve"] }
+      }
+    },
+    {
+      "name": "5. Events - Publish Event (ORGANISER)",
+      "request": {
+        "method": "PATCH",
+        "url": { "raw": "{{baseUrl}}/api/events/{{eventId}}/publish", "host": ["{{baseUrl}}"], "path": ["api", "events", "{{eventId}}", "publish"] }
+      }
+    },
+    {
+      "name": "6. Tickets - Create Ticket Category (ORGANISER)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"VIP\",\n  \"description\": \"Front row access and lounge\",\n  \"price\": 150.00,\n  \"quantity\": 50\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/events/{{eventId}}/categories", "host": ["{{baseUrl}}"], "path": ["api", "events", "{{eventId}}", "categories"] }
+      }
+    },
+    {
+      "name": "7. Bookings - Create Booking (ATTENDEE)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"eventId\": {{eventId}},\n  \"items\": [\n    { \"categoryId\": {{categoryId}}, \"quantity\": 2 }\n  ]\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/bookings", "host": ["{{baseUrl}}"], "path": ["api", "bookings"] }
+      }
+    },
+    {
+      "name": "8. Payments - Simulate Successful Payment (ATTENDEE)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"successful\": true\n}" },
+        "url": { "raw": "{{baseUrl}}/api/payments/{{bookingId}}/simulate", "host": ["{{baseUrl}}"], "path": ["api", "payments", "{{bookingId}}", "simulate"] }
+      }
+    },
+    {
+      "name": "9. Payments - Simulate Failed Payment (ATTENDEE)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"successful\": false\n}" },
+        "url": { "raw": "{{baseUrl}}/api/payments/{{failedBookingId}}/simulate", "host": ["{{baseUrl}}"], "path": ["api", "payments", "{{failedBookingId}}", "simulate"] }
+      }
+    },
+    {
+      "name": "10. Tickets - Get My Tickets (ATTENDEE)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/tickets/my?page=0&size=20", "host": ["{{baseUrl}}"], "path": ["api", "tickets", "my"], "query": [{ "key": "page", "value": "0" }, { "key": "size", "value": "20" }] }
+      }
+    },
+    {
+      "name": "11. Check-In - Verify Ticket (Read-Only)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/check-ins/verify?qrPayload={{qrPayload}}", "host": ["{{baseUrl}}"], "path": ["api", "check-ins", "verify"], "query": [{ "key": "qrPayload", "value": "{{qrPayload}}" }] }
+      }
+    },
+    {
+      "name": "12. Check-In - Check-In Ticket",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"qrPayload\": \"{{qrPayload}}\"\n}" },
+        "url": { "raw": "{{baseUrl}}/api/check-ins/verify", "host": ["{{baseUrl}}"], "path": ["api", "check-ins", "verify"] }
+      }
+    },
+    {
+      "name": "13. Events - Complete Event (ORGANISER)",
+      "request": {
+        "method": "PATCH",
+        "url": { "raw": "{{baseUrl}}/api/events/{{eventId}}/complete", "host": ["{{baseUrl}}"], "path": ["api", "events", "{{eventId}}", "complete"] }
+      }
+    },
+    {
+      "name": "14. Feedback - Submit Feedback (ATTENDEE)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"rating\": 5,\n  \"comment\": \"Well organized event!\"\n}" },
+        "url": { "raw": "{{baseUrl}}/api/events/{{eventId}}/feedback", "host": ["{{baseUrl}}"], "path": ["api", "events", "{{eventId}}", "feedback"] }
+      }
+    },
+    {
+      "name": "15. Analytics - Organiser Summary (ORGANISER)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/analytics/organiser/summary", "host": ["{{baseUrl}}"], "path": ["api", "analytics", "organiser", "summary"] }
+      }
+    }
+  ]
+}
