@@ -4,6 +4,8 @@ import com.varsha.eventmanagementticketingplatform.event.dto.EventRequest;
 import com.varsha.eventmanagementticketingplatform.event.dto.EventResponse;
 import com.varsha.eventmanagementticketingplatform.event.service.EventService;
 import jakarta.validation.Valid;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
@@ -16,6 +18,9 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/events")
 public class EventController {
 
+    private static final Logger log = LoggerFactory.getLogger(EventController.class);
+    private static final int MAX_PAGE_SIZE = 100;
+
     private final EventService eventService;
 
     public EventController(EventService eventService) {
@@ -27,6 +32,7 @@ public class EventController {
     public EventResponse createEvent(
             @Valid @RequestBody EventRequest request,
             @AuthenticationPrincipal UserDetails userDetails) {
+        log.info("Creating event title={} by organiser={}", request.title(), userDetails.getUsername());
         return eventService.createEvent(request, userDetails.getUsername());
     }
 
@@ -43,7 +49,7 @@ public class EventController {
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size) {
         int safePage = Math.max(0, page);
-        int safeSize = Math.min(Math.max(1, size), 100);
+        int safeSize = Math.min(Math.max(1, size), MAX_PAGE_SIZE);
         return eventService.getPublishedEvents(
                 PageRequest.of(safePage, safeSize, Sort.by(Sort.Direction.ASC, "startDate")));
     }
